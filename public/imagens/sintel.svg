@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" font-family="Arial, sans-serif" text-anchor="middle">
+  <rect width="300" height="420" fill="#17324d"/>
+  <circle cx="215" cy="95" r="42" fill="#f3e3c3"/>
+  <path d="M0 300 80 170l50 75 60-105 110 160v120H0z" fill="#2f5d86"/>
+  <path d="m80 170 24 36-20 12-22-16zM190 140l28 41-26 14-24-18z" fill="#eef5fb"/>
+  <path d="M60 118q24-32 48-6 26-26 48 4-28-8-42 14l-6 16-8-16q-14-20-40-12z" fill="#d9603b"/>
+  <rect y="318" width="300" height="102" fill="#0d1f31"/>
+  <text x="150" y="380" font-size="44" font-weight="bold" fill="#fff" letter-spacing="4">SINTEL</text>
+</svg>

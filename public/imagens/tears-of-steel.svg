@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" font-family="Arial, sans-serif" text-anchor="middle">
+  <rect width="300" height="420" fill="#2b2a33"/>
+  <path d="M0 250h30v-60h34v40h26v-80h36v70h40v-50h30v60h34v-90h30v70h40v110H0z" fill="#45434f"/>
+  <rect x="95" y="90" width="110" height="120" rx="18" fill="#9aa3ad"/>
+  <rect x="112" y="122" width="76" height="26" rx="13" fill="#17161c"/>
+  <circle cx="132" cy="135" r="8" fill="#ff7a3c"/><circle cx="168" cy="135" r="8" fill="#ff7a3c"/>
+  <path d="M168 150q14 24 0 32-14-8 0-32z" fill="#7fd3ff"/>
+  <path d="M122 178h34M122 190h34" stroke="#17161c" stroke-width="4"/>
+  <path d="M150 90V62" stroke="#9aa3ad" stroke-width="6"/><circle cx="150" cy="58" r="8" fill="#ff7a3c"/>
+  <rect y="318" width="300" height="102" fill="#17161c"/>
+  <text x="150" y="362" font-size="30" font-weight="bold" fill="#fff">TEARS OF</text>
+  <text x="150" y="398" font-size="30" font-weight="bold" fill="#ff7a3c">STEEL</text>
+</svg>

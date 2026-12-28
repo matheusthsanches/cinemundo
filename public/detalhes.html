@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CineMundo: cinema fictício de demonstração.">
+  <title>Detalhes do filme - CineMundo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <p class="marca">CineMundo</p>
+    <nav aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <main class="caixa">
+    <p id="aviso" role="status">Carregando...</p>
+
+    <div id="conteudo" hidden>
+      <div class="ficha">
+        <img id="capa" class="capa" alt="" width="300" height="420">
+        <div>
+          <h1 id="titulo"></h1>
+          <p><strong>Gênero:</strong> <span id="genero"></span></p>
+          <p><strong>Duração:</strong> <span id="duracao"></span></p>
+          <p><strong>Classificação:</strong> <span id="classificacao"></span></p>
+          <p id="sinopse"></p>
+        </div>
+      </div>
+
+      <section id="secao-trailer" hidden>
+        <h2>Assista</h2>
+        <iframe id="trailer" class="trailer" title="Vídeo do filme" loading="lazy" allowfullscreen></iframe>
+      </section>
+
+      <h2>1. Escolha a data</h2>
+      <div id="datas" class="opcoes"></div>
+
+      <h2>2. Escolha o horário</h2>
+      <div id="horarios" class="opcoes"><p>Escolha uma data primeiro.</p></div>
+
+      <form id="compra" hidden>
+        <fieldset>
+          <legend>3. Escolha até 6 lugares</legend>
+          <p class="tela" aria-hidden="true">TELA</p>
+          <div id="assentos" class="assentos"></div>
+          <p class="legenda">Riscado: ocupado. Borda azul: lugar acessível.</p>
+        </fieldset>
+
+        <h2>4. Finalize</h2>
+        <p class="nota">Demonstração: use nome e e-mail inventados.</p>
+        <label for="nome">Nome</label>
+        <input id="nome" name="nome" maxlength="100" autocomplete="off" required>
+        <label for="email">E-mail</label>
+        <input id="email" name="email" type="email" maxlength="150" autocomplete="off" required>
+        <label for="pagamento">Forma de pagamento</label>
+        <select id="pagamento" name="pagamento" required></select>
+        <p><strong>Total: <span id="total"></span></strong></p>
+        <button type="submit">Comprar</button>
+      </form>
+      <div id="resultado" role="status" tabindex="-1"></div>
+    </div>
+  </main>
+
+  <footer>
+    <p>CineMundo é um cinema fictício, criado como projeto de estudo. Nenhuma compra é real.</p>
+  </footer>
+
+  <script src="js/aviso.js"></script>
+  <script type="module" src="js/detalhes.js" onerror="mostrarAviso()"></script>
+</body>
+</html>

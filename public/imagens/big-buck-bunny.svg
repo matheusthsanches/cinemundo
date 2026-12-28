@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 420" font-family="Arial, sans-serif" text-anchor="middle">
+  <rect width="300" height="420" fill="#a9dcf5"/>
+  <circle cx="60" cy="70" r="30" fill="#ffe27a"/>
+  <path d="M0 270q80-60 160-20t140-10v180H0z" fill="#6fb545"/>
+  <g fill="#8d8a92"><ellipse cx="125" cy="95" rx="16" ry="55"/><ellipse cx="175" cy="95" rx="16" ry="55"/><circle cx="150" cy="170" r="52"/><ellipse cx="150" cy="265" rx="72" ry="68"/></g>
+  <g fill="#f1c9c9"><ellipse cx="125" cy="98" rx="7" ry="38"/><ellipse cx="175" cy="98" rx="7" ry="38"/></g>
+  <ellipse cx="150" cy="275" rx="44" ry="46" fill="#dcd9df"/>
+  <circle cx="132" cy="160" r="6" fill="#222"/><circle cx="168" cy="160" r="6" fill="#222"/>
+  <ellipse cx="150" cy="180" rx="9" ry="6" fill="#c96a78"/>
+  <rect y="318" width="300" height="102" fill="#2f5c1c"/>
+  <text x="150" y="362" font-size="30" font-weight="bold" fill="#fff">BIG BUCK</text>
+  <text x="150" y="398" font-size="30" font-weight="bold" fill="#fff">BUNNY</text>
+</svg>

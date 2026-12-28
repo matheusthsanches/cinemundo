@@ -1,0 +1,19 @@
+# Publicação no Render (https://render.com/docs/blueprint-spec).
+services:
+  - type: web
+    name: cinemundo
+    runtime: node
+    plan: free
+    region: virginia
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL # endereço do banco no Neon; o Render pede ao publicar
+        sync: false
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: PROXIES # valor relatado por usuários do Render, não documentado oficialmente
+        value: "3"

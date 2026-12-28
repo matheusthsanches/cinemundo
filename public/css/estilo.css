@@ -1,0 +1,138 @@
+:root {
+  --vermelho: #c40812;
+  --escuro: #222;
+  --borda: #767676;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.5;
+  color: var(--escuro);
+  background-color: #f2f2f2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; width: 100%; }
+h2, legend { font-size: 1.25rem; font-weight: bold; margin: 1.5rem 0 0.5rem; }
+:focus-visible { outline: 3px solid #0b63ce; outline-offset: 2px; }
+
+header, footer {
+  background-color: var(--escuro);
+  color: #fff;
+  padding: 1rem;
+  text-align: center;
+}
+footer { margin-top: 2rem; }
+.marca { font-size: 2rem; font-weight: bold; }
+nav a { color: #fff; margin: 0 10px; }
+
+/* Início */
+main > h1 { text-align: center; margin-top: 1.5rem; }
+.filmes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 1.5rem;
+  gap: 2rem;
+}
+.filme {
+  display: flex;
+  flex-direction: column;
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  width: 300px;
+  max-width: 100%;
+  padding: 1rem;
+  text-align: center;
+}
+.filme img { width: 100%; height: auto; border-radius: 8px; }
+.filme h2 { margin-top: 1rem; }
+.filme a { margin-top: auto; text-decoration: none; }
+.filme p { margin-bottom: 1rem; }
+
+/* Páginas internas */
+.caixa {
+  max-width: 800px;
+  margin: 2rem auto 0;
+  padding: 1.5rem;
+  background-color: #fff;
+  border-radius: 10px;
+}
+.caixa > h1 { margin-top: 0; }
+.aviso ol { margin: 1rem 0 0 1.5rem; }
+.ficha { display: flex; flex-wrap: wrap; gap: 1.5rem; }
+.ficha > div { flex: 1 1 260px; }
+.ficha p { margin-top: 0.5rem; }
+.capa { width: 220px; height: auto; border-radius: 10px; }
+.trailer { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+
+/* Botões */
+.filme a, form button {
+  background-color: var(--vermelho);
+  color: #fff;
+  padding: 0.7rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.filme a:hover, form button:hover { background-color: #96060e; }
+form button:disabled { opacity: 0.6; cursor: wait; }
+
+.opcoes { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.opcoes button {
+  padding: 0.6rem 0.9rem;
+  font-size: 1rem;
+  color: var(--escuro);
+  background-color: #fff;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.opcoes button[aria-pressed="true"] { background-color: var(--escuro); color: #fff; }
+
+/* Assentos */
+fieldset { border: 0; min-width: 0; margin-top: 1.5rem; }
+.tela { background-color: #ddd; text-align: center; border-radius: 4px; margin-bottom: 1rem; }
+.assentos { display: grid; grid-template-columns: repeat(8, minmax(0, 48px)); gap: 6px; justify-content: center; }
+.assento { position: relative; }
+.assento input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.assento span {
+  display: block;
+  padding: 0.5rem 0;
+  text-align: center;
+  border: 2px solid var(--borda);
+  border-radius: 6px;
+}
+.assento.acessivel span { border-color: #0b63ce; }
+.assento input:checked + span { background-color: var(--vermelho); color: #fff; }
+.assento input:disabled { cursor: not-allowed; }
+.assento input:disabled + span { background-color: #ddd; color: #595959; text-decoration: line-through; }
+.assento input:focus-visible + span { outline: 3px solid #0b63ce; outline-offset: 2px; }
+.legenda, .nota { font-size: 0.9rem; margin: 0.5rem 0; }
+
+/* Formulários */
+form { display: flex; flex-direction: column; }
+form > label { margin: 0.8rem 0 0.3rem; font-weight: bold; }
+form > input, textarea, select {
+  width: 100%;
+  padding: 0.7rem;
+  font: inherit;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+}
+textarea { min-height: 120px; resize: vertical; }
+form > button, form > p { margin-top: 1rem; }
+form > button { align-self: flex-start; }
+
+.erro { color: #a3000b; font-weight: bold; }
+.sucesso { color: #17612b; font-weight: bold; }
+#resultado { margin-top: 1rem; }
+.comprovante { border: 2px dashed #17612b; border-radius: 8px; padding: 1rem; }
+.comprovante h2 { margin-top: 0; }

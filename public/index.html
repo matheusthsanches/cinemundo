@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CineMundo: cinema fictício de demonstração.">
+  <title>CineMundo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <p class="marca">CineMundo</p>
+    <nav aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Em cartaz</h1>
+    <div id="filmes" class="filmes" aria-live="polite"><p>Carregando filmes...</p></div>
+  </main>
+
+  <footer>
+    <p>CineMundo é um cinema fictício, criado como projeto de estudo. Nenhuma compra é real.</p>
+  </footer>
+
+  <script src="js/aviso.js"></script>
+  <script type="module" src="js/inicio.js" onerror="mostrarAviso()"></script>
+</body>
+</html>
