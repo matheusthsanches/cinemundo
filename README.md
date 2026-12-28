@@ -1,5 +1,7 @@
 # CineMundo
 
+**Português** | [English](README.en.md)
+
 Site de um cinema fictício: catálogo, programação, mapa de lugares e compra de ingressos. Tem frontend em HTML, CSS e JavaScript, API REST em Node.js com Express e banco PostgreSQL.
 
 **Para testar não é preciso criar conta nem instalar banco.** Sem configuração, o projeto usa um PostgreSQL que roda dentro do próprio Node.
