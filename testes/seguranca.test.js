@@ -12,7 +12,7 @@ after(() => app.encerrar());
 test("com ADMIN_KEY, dados pessoais e alterações exigem a chave", async () => {
   const protegidas = [
     ["GET", "/cliente"], ["GET", "/cliente/1"], ["GET", "/acesso"], ["GET", "/pagamento"],
-    ["GET", "/ingresso"], ["GET", "/contato"],
+    ["GET", "/ingresso"], ["GET", "/contato"], ["GET", "/painel"],
     ["POST", "/filme"], ["PUT", "/filme/1"], ["DELETE", "/filme/1"],
   ];
   for (const [metodo, rota] of protegidas) {

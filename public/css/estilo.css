@@ -28,6 +28,7 @@ header, footer {
   text-align: center;
 }
 footer { margin-top: 2rem; }
+footer a { color: #fff; }
 .marca { font-size: 2rem; font-weight: bold; }
 nav a { color: #fff; margin: 0 10px; }
 
@@ -116,6 +117,15 @@ fieldset { border: 0; min-width: 0; margin-top: 1.5rem; }
 .assento input:disabled + span { background-color: #ddd; color: #595959; text-decoration: line-through; }
 .assento input:focus-visible + span { outline: 3px solid #0b63ce; outline-offset: 2px; }
 .legenda, .nota { font-size: 0.9rem; margin: 0.5rem 0; }
+
+/* Painel */
+.larga { max-width: 1100px; }
+.resumo { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin: 1rem 0; }
+.resumo dd { font-size: 1.5rem; font-weight: bold; }
+.rolagem { overflow-x: auto; }
+table { width: 100%; min-width: 860px; border-collapse: collapse; }
+th, td { padding: 0.6rem; text-align: left; vertical-align: top; border-bottom: 1px solid #ccc; }
+td { overflow-wrap: anywhere; white-space: pre-line; }
 
 /* Formulários */
 form { display: flex; flex-direction: column; }

@@ -29,13 +29,19 @@ Não abra o `index.html` direto da pasta nem pelo Live Server: a página precisa
 
 Se a porta 3000 estiver ocupada, crie um arquivo `.env` com a linha `PORT=3001`.
 
+## Painel administrativo
+
+Em <http://localhost:3000/painel.html> ficam o resumo das vendas, as compras e as mensagens de contato. Com `ADMIN_KEY` definida, a página pede a chave. Sem ela, como no uso local, abre direto.
+
+![Painel com resumo, compras e mensagens fictícias](docs/prints/painel.png)
+
 ## Como testar
 
 ```
 npm test
 ```
 
-São 29 testes. Eles sobem a API com um banco novo e fazem requisições de verdade: cadastros, entradas inválidas, compra, dez pessoas disputando o mesmo lugar e proteção das rotas administrativas. No GitHub Actions, os mesmos testes também rodam em um servidor PostgreSQL.
+São 30 testes. Eles sobem a API com um banco novo e fazem requisições de verdade: cadastros, entradas inválidas, compra, dez pessoas disputando o mesmo lugar e proteção das rotas administrativas. No GitHub Actions, os mesmos testes também rodam em um servidor PostgreSQL.
 
 ## API
 
@@ -49,6 +55,7 @@ São 29 testes. Eles sobem a API com um banco novo e fazem requisições de verd
 | `/filme/:id/sessoes` | GET: próximas sessões do filme | pública |
 | `/sessao/:id/assentos` | GET: lugares livres e ocupados | pública |
 | `/compra` | POST: compra de 1 a 6 lugares | aberta, com limite de envios |
+| `/painel` | GET: resumo, últimas compras e mensagens | administrativa |
 | `/contato` | GET administrativo, POST com limite de envios | administrativa |
 
 Toda alteração feita em cadastro também é administrativa. No uso local sem `ADMIN_KEY`, tudo fica liberado para experimentar. Com a chave definida, ela vai no cabeçalho `x-admin-key`.
@@ -68,6 +75,7 @@ api/db.js           conexão: PostgreSQL ou banco local
 api/recursos.js     campos e regras de cada cadastro
 api/crud.js         cria as rotas de cadastro a partir de recursos.js
 api/bilheteria.js   programação, lugares, compra e contato
+api/painel.js       dados do painel administrativo
 api/validacao.js    confere os dados recebidos
 api/erros.js        transforma erros em respostas claras
 banco/              esquema e dados de exemplo em SQL

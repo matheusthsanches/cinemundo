@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CineMundo: cinema fictício de demonstração.">
+  <title>Painel - CineMundo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/estilo.css">
+</head>
+<body>
+  <header>
+    <p class="marca">CineMundo</p>
+    <nav aria-label="Principal">
+      <a href="index.html">Início</a>
+      <a href="contato.html">Contato</a>
+    </nav>
+  </header>
+
+  <main class="caixa larga">
+    <h1>Painel administrativo</h1>
+    <p id="aviso" role="status">Carregando...</p>
+
+    <form id="entrar" hidden>
+      <label for="chave">Chave de administrador</label>
+      <input id="chave" type="password" autocomplete="off" required>
+      <button type="submit">Entrar</button>
+    </form>
+
+    <div id="dados" hidden>
+      <dl class="resumo">
+        <div><dt>Compras</dt><dd id="total-compras"></dd></div>
+        <div><dt>Ingressos</dt><dd id="total-ingressos"></dd></div>
+        <div><dt>Total vendido</dt><dd id="total-vendido"></dd></div>
+        <div><dt>Mensagens</dt><dd id="total-mensagens"></dd></div>
+      </dl>
+      <p class="opcoes"><button type="button" id="atualizar">Atualizar</button></p>
+      <p class="nota">As tabelas mostram os 100 registros mais recentes.</p>
+
+      <h2 id="titulo-compras">Compras</h2>
+      <div class="rolagem" role="region" aria-labelledby="titulo-compras" tabindex="0">
+        <table id="compras">
+          <thead><tr>
+            <th scope="col">Quando</th><th scope="col">Cliente</th><th scope="col">Sessão</th>
+            <th scope="col">Lugares</th><th scope="col">Pagamento</th><th scope="col">Valor</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+
+      <h2 id="titulo-mensagens">Mensagens</h2>
+      <div class="rolagem" role="region" aria-labelledby="titulo-mensagens" tabindex="0">
+        <table id="mensagens">
+          <thead><tr><th scope="col">Quando</th><th scope="col">De</th><th scope="col">Mensagem</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>CineMundo é um cinema fictício, criado como projeto de estudo. Nenhuma compra é real.</p>
+    <p><a href="painel.html">Painel administrativo</a></p>
+  </footer>
+
+  <script src="js/aviso.js"></script>
+  <script type="module" src="js/painel.js" onerror="mostrarAviso()"></script>
+</body>
+</html>

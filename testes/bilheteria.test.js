@@ -131,11 +131,42 @@ test("preparar o banco de novo não duplica nada", async () => {
 });
 
 test("toda página avisa quando não consegue carregar o próprio script", async () => {
-  for (const pagina of ["/", "/detalhes.html", "/contato.html"]) {
+  for (const pagina of ["/", "/detalhes.html", "/contato.html", "/painel.html"]) {
     const { dados } = await app.pedir("GET", pagina);
     const aviso = dados.indexOf('<script src="js/aviso.js"></script>');
     const modulo = dados.search(/<script type="module" src="[^"]+" onerror="mostrarAviso\(\)">/);
     assert.ok(aviso > 0 && modulo > aviso, pagina);
   }
   assert.equal((await app.pedir("GET", "/js/aviso.js")).status, 200);
+});
+
+test("painel junta as compras por pagamento e confere com o banco", async () => {
+  const outro = await subirApp(); // banco novo, para os totais serem previsíveis
+  try {
+    assert.deepEqual((await outro.pedir("GET", "/painel")).dados, {
+      resumo: { compras: 0, ingressos: 0, total_vendido: "0.00", mensagens: 0 }, compras: [], mensagens: [],
+    });
+    const nova = (await outro.pedir("POST", "/sessao", {
+      data: "2099-01-10", horario_inicial: "10:00", horario_final: "11:00",
+      lingua_origem: "Português", preco: "20.10", filme_id: 1, sala_id: 1,
+    })).dados;
+    const comprar = (assentos, nome) => outro.pedir("POST", "/compra", {
+      sessao_id: nova.id, assentos, formapagamento_id: 1, nome, email: `${nome}@example.com`,
+    });
+    const mapa = (await outro.pedir("GET", `/sessao/${nova.id}/assentos`)).dados;
+    await comprar([mapa[11].id, mapa[1].id], "Gil");
+    await comprar([mapa[4].id], "Hugo");
+    await outro.pedir("POST", "/contato", { nome: "Iara", email: "iara@example.com", mensagem: "Primeira" });
+    await outro.pedir("POST", "/contato", { nome: "Iara", email: "iara@example.com", mensagem: "Segunda" });
+
+    const { resumo, compras, mensagens } = (await outro.pedir("GET", "/painel")).dados;
+    assert.deepEqual(resumo, { compras: 2, ingressos: 3, total_vendido: "60.30", mensagens: 2 });
+    assert.deepEqual(compras.map((c) => [c.nome, c.filme, c.sala, c.assentos, c.valor_pago]), [
+      ["Hugo", "Sintel", "Sala 1", [5], "20.10"],
+      ["Gil", "Sintel", "Sala 1", [2, 12], "40.20"],
+    ]);
+    assert.deepEqual(mensagens.map((m) => m.mensagem), ["Segunda", "Primeira"]);
+  } finally {
+    await outro.encerrar();
+  }
 });

@@ -6,6 +6,7 @@ const { rateLimit } = require("express-rate-limit");
 const recursos = require("./recursos");
 const { criarCrud } = require("./crud");
 const { criarBilheteria } = require("./bilheteria");
+const { criarPainel } = require("./painel");
 const { ErroApi, tratarErros } = require("./erros");
 
 const resumo = (texto) => crypto.createHash("sha256").update(texto).digest();
@@ -34,6 +35,7 @@ function criarApp(db, { adminKey, proxies = 0, enviosPorMinuto = 20 } = {}) {
 
   app.use(express.static(path.join(__dirname, "..", "public")));
   app.use(criarBilheteria(db, { exigirAdmin, limitarEnvios }));
+  app.use(criarPainel(db, { exigirAdmin }));
   for (const [tabela, recurso] of Object.entries(recursos)) {
     app.use(`/${tabela}`, criarCrud(db, tabela, recurso, exigirAdmin));
   }

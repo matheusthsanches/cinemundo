@@ -3,11 +3,11 @@
 const SERVIDOR_PARADO = "O servidor do CineMundo não respondeu. No seu computador, rode npm start e acesse http://localhost:3000.";
 const TEMPO_LIMITE = 20000; // em milissegundos
 
-export async function chamarApi(caminho, corpo) {
-  const opcoes = { signal: AbortSignal.timeout(TEMPO_LIMITE) };
+export async function chamarApi(caminho, corpo, cabecalhos = {}) {
+  const opcoes = { headers: { ...cabecalhos }, signal: AbortSignal.timeout(TEMPO_LIMITE) };
   if (corpo) {
     opcoes.method = "POST";
-    opcoes.headers = { "Content-Type": "application/json" };
+    opcoes.headers["Content-Type"] = "application/json";
     opcoes.body = JSON.stringify(corpo);
   }
 
@@ -22,7 +22,9 @@ export async function chamarApi(caminho, corpo) {
   }
   if (!resposta.ok) {
     const detalhes = Object.entries(dados.detalhes ?? {}).map(([campo, erro]) => `${campo} ${erro}`);
-    throw new Error([dados.erro ?? "Erro inesperado.", ...detalhes].join(" "));
+    const erro = new Error([dados.erro ?? "Erro inesperado.", ...detalhes].join(" "));
+    erro.status = resposta.status;
+    throw erro;
   }
   return dados;
 }
