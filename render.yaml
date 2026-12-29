@@ -15,5 +15,5 @@ services:
         sync: false
       - key: ADMIN_KEY
         generateValue: true
-      - key: PROXIES # valor relatado por usuários do Render, não documentado oficialmente
+      - key: PROXIES # proxies na frente do servidor no Render
         value: "3"

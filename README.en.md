@@ -29,7 +29,7 @@ npm start
 
 4. Keep the terminal open and go to <http://localhost:3000> in your browser.
 
-Do not open `index.html` directly from the folder or through Live Server: the page needs the API, which only exists after `npm start`.
+The pages load their data from the API, so they only work at that address, with the server running.
 
 If port 3000 is in use, create a `.env` file with the line `PORT=3001`.
 
@@ -89,12 +89,12 @@ testes/             automated tests
 
 ## Design decisions
 
-- **A single SQL codebase.** The original database was a SQL Server that went offline. The project moved to PostgreSQL. On your computer it uses [PGlite](https://pglite.dev), which is PostgreSQL compiled to run in Node; in the cloud, it uses a regular server. The code is the same.
+- **A single SQL codebase.** The first version used SQL Server; this one uses PostgreSQL. On your computer, the database is [PGlite](https://pglite.dev), which is PostgreSQL compiled to run in Node; in the cloud, it is a regular server. The code is the same.
 - **The database prevents double selling.** There is a unique constraint on showtime and seat. A purchase is a transaction: if one seat fails, nothing is saved.
 - **The price comes from the server.** The browser only sends the showtime, seats and payment method.
 - **Records defined by description.** The repeated routes became a single `crud.js`, driven by `recursos.js`.
 
-The list of problems found in the previous version is in [docs/PROBLEMAS.md](docs/PROBLEMAS.md) (in Portuguese).
+The changes since the first version are listed in [docs/MUDANCAS.md](docs/MUDANCAS.md) (in Portuguese).
 
 ## Cloud database (optional)
 
@@ -115,10 +115,10 @@ Free plan limits, checked in December 2026:
 - There is no customer login or real payment. `/acesso` only stores the hashed password.
 - A showing cannot run past midnight.
 - The player depends on YouTube, which may be blocked on some networks.
-- Deployment to Neon and Render is prepared but has not been tested on those services yet. The code was tested with an installed PostgreSQL 16 server.
+- Deployment to Neon and Render has not been tested yet.
 
 ## Credits
 
-- Code: [matheusthsanches](https://github.com/matheusthsanches). This is an evolution of an academic project made by a team of two. The first version of the API was written by a project teammate.
+- Code: [matheusthsanches](https://github.com/matheusthsanches). It started as an academic project by a team of two, and the first version of the API was written by a teammate.
 - Movies: *Sintel*, *Big Buck Bunny* and *Tears of Steel*, open short films by the [Blender Foundation](https://studio.blender.org/films/), under Creative Commons Attribution. The posters are original drawings.
 - Theaters, showtimes, prices and ratings are fictitious.

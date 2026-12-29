@@ -27,7 +27,7 @@ npm start
 
 4. Deixe o terminal aberto e acesse <http://localhost:3000> no navegador.
 
-Não abra o `index.html` direto da pasta nem pelo Live Server: a página precisa da API, que só existe com o `npm start`.
+As páginas buscam os dados na API, por isso só funcionam por esse endereço, com o servidor ligado.
 
 Se a porta 3000 estiver ocupada, crie um arquivo `.env` com a linha `PORT=3001`.
 
@@ -87,12 +87,12 @@ testes/             testes automáticos
 
 ## Decisões
 
-- **Um só SQL.** O banco original era um SQL Server que saiu do ar. O projeto passou para PostgreSQL. No computador ele usa o [PGlite](https://pglite.dev), que é o PostgreSQL compilado para rodar no Node; na nuvem, usa um servidor comum. O código é o mesmo.
+- **Um só SQL.** A primeira versão usava SQL Server; esta usa PostgreSQL. No computador, o banco é o [PGlite](https://pglite.dev), que é o PostgreSQL compilado para rodar no Node; na nuvem, é um servidor comum. O código é o mesmo.
 - **O banco impede a venda dupla.** Existe uma restrição única para sessão e assento. A compra é uma transação: se um lugar falhar, nada é gravado.
 - **O preço vem do servidor.** O navegador só informa sessão, lugares e forma de pagamento.
 - **Cadastros por descrição.** As rotas repetidas viraram um único `crud.js`, guiado por `recursos.js`.
 
-A lista do que foi encontrado na versão anterior está em [docs/PROBLEMAS.md](docs/PROBLEMAS.md).
+As mudanças em relação à primeira versão estão em [docs/MUDANCAS.md](docs/MUDANCAS.md).
 
 ## Banco na nuvem (opcional)
 
@@ -113,10 +113,10 @@ Limites dos planos gratuitos, consultados em dezembro de 2026:
 - Não há login de cliente nem pagamento real. `/acesso` só guarda a senha com hash.
 - Uma sessão não pode atravessar a meia-noite.
 - O player depende do YouTube, que pode estar bloqueado em algumas redes.
-- A publicação no Neon e no Render está preparada, mas ainda não foi testada nesses serviços. O código foi testado com um servidor PostgreSQL 16 instalado.
+- A publicação no Neon e no Render ainda não foi testada.
 
 ## Créditos
 
-- Código: [matheusthsanches](https://github.com/matheusthsanches). Evolução de um projeto acadêmico em dupla. A primeira versão da API foi feita por uma pessoa colega de projeto.
+- Código: [matheusthsanches](https://github.com/matheusthsanches). Começou como um projeto acadêmico em dupla, e a primeira versão da API foi feita por colega de projeto.
 - Filmes: *Sintel*, *Big Buck Bunny* e *Tears of Steel*, curtas abertos da [Blender Foundation](https://studio.blender.org/films/), sob Creative Commons Attribution. As capas são desenhos próprios.
 - Salas, sessões, preços e classificações são fictícios.
