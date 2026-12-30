@@ -119,6 +119,6 @@ Free plan limits, checked in December 2026:
 
 ## Credits
 
-- Code: [matheusthsanches](https://github.com/matheusthsanches). The first version of the API was written by a teammate.
+- Code: [matheusthsanches](https://github.com/matheusthsanches). It started as an academic project by a team of two, and the first version of the API was written by a teammate.
 - Movies: *Sintel*, *Big Buck Bunny* and *Tears of Steel*, open short films by the [Blender Foundation](https://studio.blender.org/films/), under Creative Commons Attribution. The posters are original drawings.
 - Theaters, showtimes, prices and ratings are fictitious.

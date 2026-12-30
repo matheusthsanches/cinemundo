@@ -117,6 +117,6 @@ Limites dos planos gratuitos, consultados em dezembro de 2026:
 
 ## Créditos
 
-- Código: [matheusthsanches](https://github.com/matheusthsanches). A primeira versão da API foi feita por colega de projeto.
+- Código: [matheusthsanches](https://github.com/matheusthsanches). Começou como um projeto acadêmico em dupla, e a primeira versão da API foi feita por colega de projeto.
 - Filmes: *Sintel*, *Big Buck Bunny* e *Tears of Steel*, curtas abertos da [Blender Foundation](https://studio.blender.org/films/), sob Creative Commons Attribution. As capas são desenhos próprios.
 - Salas, sessões, preços e classificações são fictícios.
